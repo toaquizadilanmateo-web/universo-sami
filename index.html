@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>Esfera de Sami — Navidad</title>
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+  <canvas id="snow-canvas" class="snow-canvas" aria-hidden="true"></canvas>
+
+  <div id="xmas-burst" class="xmas-burst hidden" aria-live="polite">
+    <div class="xmas-burst-card">
+      <p class="xmas-burst-tag">✨ EXPLOSIÓN DE NIEVE ✨</p>
+      <h1 class="xmas-burst-title">FELIZ NAVIDAD, SAMI</h1>
+      <p class="xmas-burst-byline">De tu programador favorito</p>
+      <p class="xmas-burst-sub">Un detalle navideño inesperado que nació de una casualidad 🎄🦌</p>
+      <button id="btn-enter-globe" type="button" class="btn-festive">Entrar a la esfera</button>
+    </div>
+  </div>
+
+  <header class="top-bar">
+    <span class="brand-pill">❄️ UN MUNDO NAVIDEÑO PARA TI</span>
+    <div class="top-actions">
+      <button id="btn-secret" type="button" class="secret-btn">🔒 Secreto</button>
+      <button id="btn-music" type="button" class="music-btn">Música: ON</button>
+    </div>
+  </header>
+
+  <main class="stage">
+    <section id="inflate-screen" class="inflate-screen">
+      <div id="snowman" class="snowman" role="button" tabindex="0" aria-label="Inflar muñeco de nieve">⛄</div>
+      <p class="inflate-hint">Toca el muñeco para inflarlo (<span id="inflate-count">0</span>/6)</p>
+    </section>
+
+    <section id="globe-screen" class="globe-screen hidden">
+      <div class="snow-globe" id="snow-globe">
+        <svg class="globe-scenery" viewBox="0 0 400 400" aria-hidden="true">
+          <defs>
+            <linearGradient id="skyGrad" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0%" stop-color="#0b1f3a" />
+              <stop offset="100%" stop-color="#173b63" />
+            </linearGradient>
+          </defs>
+          <circle cx="200" cy="200" r="196" fill="url(#skyGrad)" opacity="0.65" />
+          <polygon points="68,300 96,232 124,300" fill="#14532d" />
+          <polygon points="304,300 332,238 360,300" fill="#166534" />
+          <rect x="152" y="242" width="96" height="62" rx="6" fill="#7f1d1d" stroke="#fde68a" stroke-width="2" />
+          <polygon points="142,246 200,198 258,246" fill="#fef3c7" />
+          <rect x="188" y="268" width="24" height="36" rx="3" fill="#451a03" />
+          <rect x="164" y="258" width="16" height="16" rx="2" fill="#fde047" />
+          <rect x="220" y="258" width="16" height="16" rx="2" fill="#fde047" />
+          <path d="M12,285 Q200,255 388,285 L388,395 L12,395 Z" fill="#e2e8f0" />
+        </svg>
+        <div id="sticker-layer" class="sticker-layer"></div>
+        <div id="balls-layer" class="balls-layer"></div>
+      </div>
+
+      <div class="globe-stand" aria-hidden="true"></div>
+
+      <div class="sticker-dock">
+        <div class="dock-head">
+          <span>Stickers (toca o arrastra dentro de la esfera)</span>
+          <button id="btn-clear-stickers" type="button" class="clear-btn">Limpiar</button>
+        </div>
+        <div id="sticker-tray" class="sticker-tray"></div>
+      </div>
+
+      <footer class="globe-footer">
+        <h2>❄️ Cinco pequeños momentos por descubrir</h2>
+        <p>Cada esfera guarda un detalle, una canción o unas palabras navideñas hechas para ti.</p>
+        <small id="constellation-status"><strong>Un detalle navideño · 0 de 5 descubiertos</strong> 🎄</small>
+      </footer>
+    </section>
+
+    <section id="secret-screen" class="secret-screen hidden">
+      <div class="secret-header">
+        <p class="xmas-burst-tag">✨ RINCÓN SECRETO ✨</p>
+        <h2>Toca cada muñeco para leer su mensaje</h2>
+      </div>
+
+      <div class="secret-grid">
+        <button id="secret-reindeer" type="button" class="secret-doll">
+          <span class="doll-emoji" aria-hidden="true">🦌</span>
+          <strong>Reno</strong>
+          <small>Mensaje 1</small>
+        </button>
+
+        <button id="secret-santa" type="button" class="secret-doll">
+          <span class="doll-emoji" aria-hidden="true">🎅</span>
+          <strong>Santa Claus</strong>
+          <small>Mensaje 2</small>
+        </button>
+
+        <button id="secret-donkey" type="button" class="secret-doll">
+          <span class="doll-emoji" aria-hidden="true">🫏</span>
+          <strong>Burrito</strong>
+          <small>Mensaje 3</small>
+        </button>
+      </div>
+
+      <div class="secret-actions">
+        <button id="btn-secret-return" type="button" class="btn-festive">Regresar</button>
+        <button id="btn-extra-surprise" type="button" class="surprise-btn">🎁 ¿Otra sorpresa?</button>
+        <button id="btn-back-globe" type="button" class="music-btn">Volver a la esfera</button>
+      </div>
+    </section>
+
+    <section id="farewell-screen" class="farewell-screen hidden">
+      <div class="farewell-card">
+        <p class="xmas-burst-tag">🎄 FELIZ NAVIDAD, SAMI 🎄</p>
+        <h1 class="farewell-title">Gracias por darme la oportunidad de conocerte, te prometo que me esforzaré mucho más :)</h1>
+        <button id="btn-farewell-globe" type="button" class="btn-festive">Volver a la esfera</button>
+      </div>
+    </section>
+  </main>
+
+  <div id="modal" class="modal hidden" role="dialog" aria-modal="true">
+    <div class="modal-card">
+      <button id="modal-close" type="button" class="modal-close" aria-label="Cerrar">✕</button>
+      <h3 id="modal-title"></h3>
+      <p id="modal-body"></p>
+      <div id="music-box" class="wish-box hidden"></div>
+      <div id="wish-box" class="wish-box hidden">
+        <input id="wish-input" type="text" maxlength="120" placeholder="Escribe tu deseo navideño..." />
+        <button id="wish-save" type="button" class="btn-festive">Guardar deseo</button>
+        <p id="wish-saved" class="wish-saved"></p>
+      </div>
+    </div>
+  </div>
+
+  <script src="js/script.js"></script>
+</body>
+</html>
